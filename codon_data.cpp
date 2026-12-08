@@ -1,6 +1,7 @@
 #include "codon_data.h"
 #include <fstream>
 #include <sstream>
+#include <iostream>
 using namespace std;
 
 static vector<string> splitLine(const string &line) {
@@ -34,6 +35,9 @@ string kingdomName(const string &code) {
     }
     if (code == "inv") {
         return "Invertebrate";
+    }
+    if (code == "vrt") {
+        return "Vertebrate";
     }
     if (code == "mam") {
         return "Mammal";
@@ -136,7 +140,19 @@ bool loadDataset(const string &filename, Dataset &data) {
             continue;
         }
         org.gc = gcSum / (3 * total);
-        org.gc3 = gc3Sum / ottal;
+        org.gc3 = gc3Sum / total;
         data.rows.push_back(org);
     }
+    vector<string> order = {"arc", "bct", "phg", "plm","vrl", "pln", "inv", "vrt", "mam", "rod", "pri"};
+    for (string k : order) {
+        for (const Organism& org : data.rows) {
+            if (org.kingdom == k) {
+                data.kingdoms.push_back(k);
+                break;
+            }
+        }
+    }
+    cout << "Loaded " << data.rows.size() << " organisms (" << skipped << " bad rows skipped)" << endl;
+    return true;
+
 }

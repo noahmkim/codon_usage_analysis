@@ -18,5 +18,7 @@ add_executable(CSCI114FinalProject main.cpp codon_data.cpp analysis.cpp
         codon_data.h
         codon_data.h
         codon_data.cpp
-        codon_data.cpp)
+        codon_data.cpp
+        analysis.h
+        analysis.cpp)
 target_link_libraries(CSCI114FinalProject PUBLIC matplot)

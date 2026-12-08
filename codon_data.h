@@ -20,6 +20,6 @@ struct Dataset {
 
 bool loadDataset(const std::string& filename, Dataset& data);
 std::string kingdomName(const std::string& code);
-int kingdomIndex(const Datset& data, const std::string& code);
+int kingdomIndex(const Dataset& data, const std::string& code);
 
 #endif
