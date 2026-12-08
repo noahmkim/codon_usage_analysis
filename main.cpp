@@ -31,7 +31,7 @@ void plotKingdomCounts(const Dataset &data) {
     xtickangle(45);
     title("Number of organisms in each kingdom");
     ylabel("Count");
-    f->save("plots/1_kingdom_counts.png");
+    f->save("../figures/1_kingdom_counts.png");
 }
 
 void plotGCHistograms(const Dataset &data) {
@@ -50,7 +50,7 @@ void plotGCHistograms(const Dataset &data) {
         title(kingdomName(data.kingdoms[k]));
         xlabel("GC content");
     }
-    f->save("plots/2_gc_histograms.png");
+    f->save("../figures/2_gc_histograms.png");
 }
 
  void plotGCScatter(const Dataset &data) {
@@ -75,7 +75,7 @@ void plotGCHistograms(const Dataset &data) {
     title("Overal GC content vs GC at 3rd codon position");
     xlabel("GC content");
     ylabel("GC3 content");
-    f->save("plots/3_gc_vs_gc3.png");
+    f->save("../figures/3_gc_vs_gc3.png");
 }
 
 // codon frequencies for few kingdoms
@@ -150,7 +150,7 @@ void plotCodonBars(const Dataset& data) {
             title("Average frequency of the 10 codons that differ most between kingdoms");
             xlabel("Codon");
             ylabel("Average frequency");
-            f->save("plots/4_codon_bars.png");
+            f->save("../figures/4_codon_bars.png");
         }
 
 // KNN plot kNN accuracy as k changes
@@ -166,7 +166,7 @@ void plotKnnAccuracy(const vector<int>& ks, const vector<double>& acc) {
     title("kNN test accuracy vs k");
     xlabel("k (number of neighbors)");
     ylabel("Accuracy (%)");
-    f->save("plots/5_knn_accuracy.png");
+    f->save("../figures/5_knn_accuracy.png");
 }
 
 void plotHeatmap(vector<vector<double>> table, const vector<string>& rowNames, const vector<string>& colNames, string plotTitle, string xName, string yName, string filename) {
@@ -217,7 +217,7 @@ int main(int argc, char** argv) {
     if (!loadDataset(filename, data)) {
         return 1;
     }
-    filesystem::create_directories("plots");
+    filesystem::create_directories("../figures");
     int numK = data.kingdoms.size();
     cout << "Kingdoms found: " << numK << endl;
 
@@ -274,7 +274,7 @@ int main(int argc, char** argv) {
     }
     plotHeatmap(confusion, kingdomLabels(data), kingdomLabels(data),
         "kNN confusion matrix (k = " + to_string(bestK) + ", % of each actual kingdom)",
-        "Predicted kingdom", "Actual kingdom", "plots/6_knn_confusion.png");
+        "Predicted kingdom", "Actual kingdom", "../figures/6_knn_confusion.png");
 
     cout << "\nRunning k-means with k = " << numK << "..." << endl;
     KMeansResult km = kMeans(data, numK, 100, 42);
@@ -299,7 +299,7 @@ int main(int argc, char** argv) {
     for (int c = 0; c < numK; c++) {
         clusterNames.push_back("C" + to_string(c));
     }
-    plotHeatmap(table, kingdomLabels(data), clusterNames, "Where each kingdom ends up in k-means (% of kingdom)", "Cluster", "Actual kingdom", "plots/7_kmeans_vs_kingdom.png");
-    cout << "\nAll plots saved in plot folder" << endl;
+    plotHeatmap(table, kingdomLabels(data), clusterNames, "Where each kingdom ends up in k-means (% of kingdom)", "Cluster", "Actual kingdom", "../figures/7_kmeans_vs_kingdom.png");
+    cout << "\nAll plots saved in figures folder" << endl;
     return 0;
 }
