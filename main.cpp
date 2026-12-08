@@ -36,7 +36,7 @@ void plotKingdomCounts(const Dataset &data) {
 
 void plotGCHistograms(const Dataset &data) {
     auto f = figure(true);
-    f->size(1300, 900);
+    f->size(1300, 1100);
     for (int k = 0; k < data.kingdoms.size(); k++) {
         vector<double> gcValues;
         for (const Organism &org: data.rows) {
@@ -70,7 +70,8 @@ void plotGCHistograms(const Dataset &data) {
         s->marker_face(true);
     }
     hold(off);
-    legend(kingdomLabels(data));
+    auto lgd = legend(kingdomLabels(data));
+    lgd -> location(legend::general_alignment::topleft);
     title("Overal GC content vs GC at 3rd codon position");
     xlabel("GC content");
     ylabel("GC3 content");
